@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stock-lstm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: stock-lstm
+  template:
+    metadata:
+      labels:
+        app: stock-lstm
+    spec:
+      containers:
+        - name: stock-lstm
+          image: YOUR_DOCKERHUB_USERNAME/stock-lstm:latest
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              memory: "1Gi"
+              cpu: "500m"
+            limits:
+              memory: "2Gi"
+              cpu: "1"

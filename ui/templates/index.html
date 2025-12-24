@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Price Prediction</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>📈 Stock Price Prediction (LSTM)</h1>
+    <p class="subtitle">Predict the next closing price using historical data</p>
+
+    <form method="post" action="/predict">
+        <label for="prices">
+            Enter last <strong>60</strong> closing prices (comma separated)
+        </label>
+
+        <textarea
+            id="prices"
+            name="prices"
+            placeholder="Example: 150.2, 151.1, 152.3, ..."
+            required
+        ></textarea>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <div class="result">
+            <h2>Predicted Next Price</h2>
+            <span>₹ {{ prediction }}</span>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

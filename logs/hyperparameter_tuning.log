@@ -1,0 +1,5 @@
+2025-12-24 17:14:37,181 | INFO | HyperparameterTuning | ========== STARTING HYPERPARAMETER TUNING ==========
+2025-12-24 17:14:37,183 | INFO | HyperparameterTuning | Loading feature data
+2025-12-24 17:14:37,221 | INFO | HyperparameterTuning | Train size: 1763, Test size: 441
+2025-12-24 17:14:37,226 | INFO | HyperparameterTuning | Trial 0 | units=120, dropout=0.095, lr=0.000278
+2025-12-24 17:14:37,454 | INFO | HyperparameterTuning | Trial 0 | batch_size=16

@@ -1,0 +1,136 @@
+/* RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+/* PAGE BACKGROUND */
+body {
+    background: linear-gradient(135deg, #020617, #0f172a);
+    color: #e5e7eb;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* MAIN DASHBOARD CONTAINER */
+.container {
+    background: #020617;
+    width: 720px;              /* 🔥 dashboard width */
+    max-width: 95%;
+    padding: 40px 45px;
+    border-radius: 18px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+}
+
+/* TITLE */
+h1 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+/* SUBTITLE */
+.subtitle {
+    text-align: center;
+    font-size: 15px;
+    color: #9ca3af;
+    margin-bottom: 30px;
+}
+
+/* LABEL */
+label {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: #e5e7eb;
+}
+
+/* TEXTAREA */
+textarea {
+    width: 100%;
+    height: 170px;             /* 🔥 taller input */
+    padding: 14px;
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    color: #e5e7eb;
+    font-size: 15px;
+    resize: none;
+    outline: none;
+}
+
+textarea::placeholder {
+    color: #6b7280;
+}
+
+textarea:focus {
+    border-color: #2563eb;
+}
+
+/* BUTTON */
+button {
+    margin-top: 22px;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+}
+
+/* RESULT BOX */
+.result {
+    margin-top: 32px;
+    padding: 22px;
+    text-align: center;
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+
+/* RESULT TITLE */
+.result h2 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #9ca3af;
+}
+
+/* RESULT VALUE */
+.result span {
+    display: block;
+    font-size: 36px;           /* 🔥 big prediction */
+    font-weight: bold;
+    color: #22c55e;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    .container {
+        padding: 30px 25px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    textarea {
+        height: 140px;
+    }
+
+    .result span {
+        font-size: 30px;
+    }
+}

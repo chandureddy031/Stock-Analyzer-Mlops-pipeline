@@ -1,0 +1,45 @@
+data_ingestion:
+  source: yfinance
+  symbol: AAPL
+  start_date: "2015-01-01"
+  end_date: "2024-01-01"
+  interval: "1d"
+  output_path: data/stock.csv
+
+data_preprocessing:
+  processed_path: data/processed/close_scaled.csv
+  scaler_path: model/artifacts/scaler.pkl
+
+feature_engineering:
+  lookback_window: 60
+  X_path: data/features/X.npy
+  y_path: data/features/y.npy
+
+model:
+  lstm_units: 50
+  dropout: 0.2
+  learning_rate: 0.001
+  loss: mean_squared_error
+
+inference:
+  model_path: model/artifacts/model.keras
+  scaler_path: model/artifacts/scaler.pkl
+
+evaluation:
+  model_path: model/artifacts/model.keras
+  scaler_path: model/artifacts/scaler.pkl
+  X_test_path: data/features/X_test.npy
+  y_test_path: data/features/y_test.npy
+
+training:
+  X_path: data/features/X.npy
+  y_path: data/features/y.npy
+
+  X_test_path: data/features/X_test.npy
+  y_test_path: data/features/y_test.npy
+
+  model_output_path: model/artifacts/model.keras
+
+  test_size: 0.2
+  epochs: 30
+  batch_size: 32

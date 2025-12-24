@@ -1,0 +1,64 @@
+schema: '2.0'
+stages:
+  ingestion:
+    cmd: python src/data_injection.py
+    outs:
+    - path: data/stock.csv
+      hash: md5
+      md5: 8b564d9cbad9b2cf786f3811abc33b96
+      size: 215860
+  preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/stock.csv
+      hash: md5
+      md5: 8b564d9cbad9b2cf786f3811abc33b96
+      size: 215860
+    outs:
+    - path: data/processed/close_scaled.csv
+      hash: md5
+      md5: 39ef462770695d57db0b9c9f2aee4d9c
+      size: 46583
+    - path: model/artifacts/scaler.pkl
+      hash: md5
+      md5: fc9c844b8eeb30b7f4546ba833d9aa52
+      size: 975
+  features:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: data/processed/close_scaled.csv
+      hash: md5
+      md5: 39ef462770695d57db0b9c9f2aee4d9c
+      size: 46583
+    outs:
+    - path: data/features/X.npy
+      hash: md5
+      md5: e600b630abfce3fa9efab2d3912042ba
+      size: 1058048
+    - path: data/features/y.npy
+      hash: md5
+      md5: 90ab0456e8f5c254aa8985d928c5e862
+      size: 17760
+  training:
+    cmd: python src/model_training.py
+    deps:
+    - path: data/features/X.npy
+      hash: md5
+      md5: e600b630abfce3fa9efab2d3912042ba
+      size: 1058048
+    - path: data/features/y.npy
+      hash: md5
+      md5: 90ab0456e8f5c254aa8985d928c5e862
+      size: 17760
+    params:
+      params.yaml:
+        training.batch_size: 16
+        training.dropout: 0.5
+        training.epochs: 80
+        training.learning_rate: 0.0005
+        training.lstm_units: 100
+    outs:
+    - path: model/artifacts/model.keras
+      hash: md5
+      md5: 2e174db38961fdb3a1251e0c3a6de56a
+      size: 404414
